@@ -45,11 +45,11 @@ dotnet ef database update --project ../FileBox.Infrastructure
 dotnet run
 ```
 
-The API will be available at `https://localhost:5000` (or check console output for the exact port).
+The API will be available at `http://localhost:5000` (or check console output for the exact port).
 
 ## API Documentation
 
-Open Swagger UI at: `https://localhost:5000`
+Open Swagger UI at: `http://localhost:5000`
 
 ### Authentication
 
