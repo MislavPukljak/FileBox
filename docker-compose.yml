@@ -1,0 +1,17 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: filebox-db
+    environment:
+      POSTGRES_DB: FileBoxDb
+      POSTGRES_USER: fileboxuser
+      POSTGRES_PASSWORD: FileBox123!
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    restart: unless-stopped
+
+volumes: 
+  postgres_data:
+    driver: local

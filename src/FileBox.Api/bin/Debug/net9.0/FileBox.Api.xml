@@ -1,0 +1,255 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>FileBox.Api</name>
+    </assembly>
+    <members>
+        <member name="T:FileBox.Api.Controllers.V1.AuthController">
+            <summary>
+            Authentication endpoints for obtaining JWY tokens
+            </summary>
+        </member>
+        <member name="M:FileBox.Api.Controllers.V1.AuthController.#ctor(FileBox.Application.Services.Interfaces.IAuthService)">
+            <summary>
+            Initializes a new instance of the <see cref="T:FileBox.Api.Controllers.V1.AuthController"/> class
+            </summary>
+            <param name="authService">The auth service for managing login operations</param>
+        </member>
+        <member name="M:FileBox.Api.Controllers.V1.AuthController.Login(FileBox.Application.DTOs.Requests.Auth.LoginRequestDto)">
+            <summary>
+            Authenticate and obtain a JWT token
+            </summary>
+            <param name="loginDto">Login credentials</param>
+            <returns>JWT token and expiration details</returns>
+        </member>
+        <member name="T:FileBox.Api.Controllers.V1.FilesController">
+            <summary>
+            Manages file operations including create, read, update, delete, search, and filter
+            </summary>
+        </member>
+        <member name="M:FileBox.Api.Controllers.V1.FilesController.#ctor(FileBox.Application.Services.Interfaces.IFileService)">
+            <summary>
+            Initializes a new instance of the <see cref="T:FileBox.Api.Controllers.V1.FilesController"/> class
+            </summary>
+            <param name="fileService">The file service for managing file operations</param>
+        </member>
+        <member name="M:FileBox.Api.Controllers.V1.FilesController.CreateFile(FileBox.Application.DTOs.Requests.Files.CreateFileRequestDto)">
+            <summary>
+            Creates new file in the specified folder
+            </summary>
+            <param name="fileDto">File creation details (name, extension, folderId</param>
+            <returns>The created file</returns>
+        </member>
+        <member name="M:FileBox.Api.Controllers.V1.FilesController.GetFileById(System.Guid)">
+            <summary>
+            Gets a file by its unique identifier
+            </summary>
+            <param name="id">The file ID</param>
+            <returns>The file details</returns>
+        </member>
+        <member name="M:FileBox.Api.Controllers.V1.FilesController.GetAllFilesAsync(System.Int32,System.Int32)">
+            <summary>
+            Gets all files with pagination
+            </summary>
+            <param name="pageNumber">Page number (default: 1)</param>
+            <param name="pageSize">Page size (default: 10)</param>
+            <returns>Paginated list of files</returns>
+        </member>
+        <member name="M:FileBox.Api.Controllers.V1.FilesController.GetFilesByFolderIdAsync(System.Guid)">
+            <summary>
+            Gets all files in a specific folder
+            </summary>
+            <param name="folderId">The folder ID</param>
+            <returns>List of files in the folder</returns>
+        </member>
+        <member name="M:FileBox.Api.Controllers.V1.FilesController.GetFilesByFolderPagedAsync(System.Guid,System.Int32,System.Int32)">
+            <summary>
+            Gets all files in a specific folder with pagination
+            </summary>
+            <param name="folderId">The folder ID</param>
+            <param name="pageNumber">Page number (default: 1)</param>
+            <param name="pageSize">Page size (default: 10)</param>
+            <returns>Paginated list of files in the folder</returns>
+        </member>
+        <member name="M:FileBox.Api.Controllers.V1.FilesController.UpdateFileAsync(System.Guid,FileBox.Application.DTOs.Requests.Files.UpdateFileRequestDto)">
+            <summary>
+            Updates an existing file's name or extension
+            </summary>
+            <param name="id">The file ID</param>
+            <param name="fileDto">Updated file details</param>
+            <returns>The updated file</returns>
+        </member>
+        <member name="M:FileBox.Api.Controllers.V1.FilesController.DeleteFileAsync(System.Guid)">
+            <summary>
+            Deletes a file permanently
+            </summary>
+            <param name="id">The file ID</param>
+            <returns>No content</returns>
+        </member>
+        <member name="M:FileBox.Api.Controllers.V1.FilesController.SearchByExactNameAsync(System.String,System.Nullable{System.Guid})">
+            <summary>
+            Searches for files by exact name match
+            </summary>
+            <param name="name">Exact file name to search for</param>
+            <param name="folderId">Optional folder ID to limit search scope</param>
+            <returns>List of files matching the exact name</returns>
+        </member>
+        <member name="M:FileBox.Api.Controllers.V1.FilesController.GetTopStartingWithAsync(System.String,System.Nullable{System.Guid})">
+            <summary>
+            Gets top 10 files whose names start with the given prefix
+            </summary>
+            <param name="prefix">The prefix to search for</param>
+            <param name="folderId">Optional folder ID to limit search scope</param>
+            <returns>Top 10 files starting with the prefix</returns>
+        </member>
+        <member name="M:FileBox.Api.Controllers.V1.FilesController.FilterByExtensionAsync(System.String,System.Int32,System.Int32)">
+            <summary>
+            Filters files by extension with pagination
+            </summary>
+            <param name="extension">File extension (e.g., "pdf", "jpg")</param>
+            <param name="pageNumber">Page number (default: 1)</param>
+            <param name="pageSize">Page size (default: 10)</param>
+            <returns>List of files with the specified extension</returns>
+        </member>
+        <member name="T:FileBox.Api.Controllers.V1.FoldersController">
+            <summary>
+            Manages folder operations including hierarchical folder structure, CRUD, and search
+            </summary>
+        </member>
+        <member name="M:FileBox.Api.Controllers.V1.FoldersController.#ctor(FileBox.Application.Services.Interfaces.IFolderService)">
+            <summary>
+            Initializes a new instance of the <see cref="T:FileBox.Api.Controllers.V1.FoldersController"/> class
+            </summary>
+            <param name="folderService">The folder service for managing folder operations</param>
+        </member>
+        <member name="M:FileBox.Api.Controllers.V1.FoldersController.CreateFolderAsync(FileBox.Application.DTOs.Requests.Folders.CreateFolderRequestDto)">
+            <summary>
+            Creates a new folder or subfolder
+            </summary>
+            <param name="folderDto">Folder creation details (name, optional parentFolderId)</param>
+            <returns>The created folder</returns>
+        </member>
+        <member name="M:FileBox.Api.Controllers.V1.FoldersController.GetFolderById(System.Guid)">
+            <summary>
+            Gets a folder by its unique identifier (basic info only)
+            </summary>
+            <param name="id">The folder ID</param>
+            <returns>The folder details</returns>
+        </member>
+        <member name="M:FileBox.Api.Controllers.V1.FoldersController.GetFolderWithDetailsAsync(System.Guid)">
+            <summary>
+            Gets a folder with all its files and subfolders 
+            </summary>
+            <param name="id">The folder ID</param>
+            <returns>The folder with detailed information including files and subfolders</returns>
+        </member>
+        <member name="M:FileBox.Api.Controllers.V1.FoldersController.GetAllFoldersAsync(System.Int32,System.Int32)">
+            <summary>
+            Gets all folders with pagination
+            </summary>
+            <param name="pageNumber">Page number (default: 1)</param>
+            <param name="pageSize">Page size (default: 10)</param>
+            <returns>Paginated list of folders</returns>
+        </member>
+        <member name="M:FileBox.Api.Controllers.V1.FoldersController.GetSubFoldersAsync(System.Guid)">
+            <summary>
+            Gets all subfolders within a parent folder
+            </summary>
+            <param name="parentId">The parent folder ID</param>
+            <returns>List of subfolders</returns>
+        </member>
+        <member name="M:FileBox.Api.Controllers.V1.FoldersController.UpdateFolderAsync(System.Guid,FileBox.Application.DTOs.Requests.Folders.UpdateFolderRequestDto)">
+            <summary>
+            Updates an existing folder's name
+            </summary>
+            <param name="id">The folder ID</param>
+            <param name="folderDto">Updated folder details</param>
+            <returns>The updated folder</returns>
+        </member>
+        <member name="M:FileBox.Api.Controllers.V1.FoldersController.DeleteFolderAsync(System.Guid)">
+            <summary>
+            Deletes a folder and all its contents (cascade delete)
+            </summary>
+            <param name="id">The folder ID</param>
+            <returns>No content</returns>
+        </member>
+        <member name="M:FileBox.Api.Controllers.V1.FoldersController.SearchByExactNameAsync(System.String,System.Nullable{System.Guid})">
+            <summary>
+            Searches for folders by exact name match
+            </summary>
+            <param name="name">Exact folder name to search for</param>
+            <param name="parentFolderId">Optional parent folder ID to limit search scope</param>
+            <returns>List of folders matching the exact name</returns>
+        </member>
+        <member name="M:FileBox.Api.Controllers.V1.FoldersController.GetTopStartingWithAsync(System.String,System.Nullable{System.Guid})">
+            <summary>
+            Gets top 10 folders whose names start with the given prefix
+            </summary>
+            <param name="prefix">The prefix to search for</param>
+            <param name="parentFolderId">Optional parent folder ID to limit search scope</param>
+            <returns>Top 10 folders starting with the prefix</returns>
+        </member>
+        <member name="T:FileBox.Api.DependencyInjection">
+            <summary>
+            Provides extension methods for registering API-specific services
+            </summary>
+        </member>
+        <member name="M:FileBox.Api.DependencyInjection.AddApiServices(Microsoft.Extensions.DependencyInjection.IServiceCollection,Microsoft.Extensions.Configuration.IConfiguration)">
+            <summary>
+            Registers API services including controllers, authentication, authorization, health checks, and Swagger
+            </summary>
+            <param name="services">The service collection to add services to</param>
+            <param name="configuration">The application configuration</param>
+            <returns>The service collection for method chaining</returns>
+        </member>
+        <member name="T:FileBox.Api.Middleware.ErrorHandlingMiddleware">
+            <summary>
+            Middleware that provides global exception handling for the API.
+            </summary>
+        </member>
+        <member name="M:FileBox.Api.Middleware.ErrorHandlingMiddleware.#ctor(Microsoft.AspNetCore.Http.RequestDelegate,Microsoft.Extensions.Logging.ILogger{FileBox.Api.Middleware.ErrorHandlingMiddleware},Microsoft.AspNetCore.Hosting.IWebHostEnvironment)">
+            <summary>
+            Initializes a new instance of the <see cref="T:FileBox.Api.Middleware.ErrorHandlingMiddleware"/>
+            </summary>
+            <param name="next">The next middleware in the request pipeline</param>
+            <param name="logger">The logger instance for recording error information</param>
+            <param name="environment">The hosting environment information used to determine if detailed error information should be exposed</param>
+        </member>
+        <member name="M:FileBox.Api.Middleware.ErrorHandlingMiddleware.InvokeAsync(Microsoft.AspNetCore.Http.HttpContext)">
+            <summary>
+            Invokes the middleware to process the HTTP request
+            </summary>
+            <param name="context">The HTTP context for the current request</param>
+        </member>
+        <member name="T:FileBox.Api.Middleware.ErrorResponse">
+            <summary>
+            Represents a standardized error response returned by the API when ac exception occurs
+            </summary>
+        </member>
+        <member name="P:FileBox.Api.Middleware.ErrorResponse.Message">
+            <summary>
+            Gets or sets the human-readable error message describing what went wrong
+            </summary>
+        </member>
+        <member name="P:FileBox.Api.Middleware.ErrorResponse.StatusCode">
+            <summary>
+            Gets or sets the HTTP status code associated with this error
+            </summary>
+        </member>
+        <member name="P:FileBox.Api.Middleware.ErrorResponse.CorrelationId">
+            <summary>
+            Gets or sets the unique correlation ID for client-side errors with server-side logs
+            </summary>
+        </member>
+        <member name="P:FileBox.Api.Middleware.ErrorResponse.Timestamp">
+            <summary>
+            Gets or sets the UTC timestamp when the error occurred
+            </summary>
+        </member>
+        <member name="P:FileBox.Api.Middleware.ErrorResponse.Details">
+            <summary>
+            Gets or sets optional detailed error information
+            </summary>
+        </member>
+    </members>
+</doc>
