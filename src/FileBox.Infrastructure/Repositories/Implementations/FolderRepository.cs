@@ -46,7 +46,7 @@ public class FolderRepository : Repository<Folder>, IFolderRepository
             TotalCount = totalCount,
             PageNumber = pageNumber,
             PageSize = pageSize,
-            TotalPages =  totalPages
+            TotalPages = totalPages
         };
     }
 

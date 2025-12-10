@@ -6,7 +6,7 @@
     <members>
         <member name="T:FileBox.Api.Controllers.V1.AuthController">
             <summary>
-            Authentication endpoints for obtaining JWY tokens
+            Authentication endpoints for obtaining JWT tokens
             </summary>
         </member>
         <member name="M:FileBox.Api.Controllers.V1.AuthController.#ctor(FileBox.Application.Services.Interfaces.IAuthService)">

@@ -12,7 +12,7 @@ using Npgsql.EntityFrameworkCore.PostgreSQL.Metadata;
 namespace FileBox.Infrastructure.Migrations
 {
     [DbContext(typeof(FileBoxDbContext))]
-    [Migration("20251209170739_InitialCreate")]
+    [Migration("20251210195312_InitialCreate")]
     partial class InitialCreate
     {
         /// <inheritdoc />
@@ -117,7 +117,7 @@ namespace FileBox.Infrastructure.Migrations
                     b.HasOne("FileBox.Domain.Entities.Folder", "ParentFolder")
                         .WithMany("SubFolders")
                         .HasForeignKey("ParentFolderId")
-                        .OnDelete(DeleteBehavior.Restrict);
+                        .OnDelete(DeleteBehavior.Cascade);
 
                     b.Navigation("ParentFolder");
                 });

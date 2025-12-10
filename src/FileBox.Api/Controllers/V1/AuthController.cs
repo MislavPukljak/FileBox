@@ -6,7 +6,7 @@ using Microsoft.AspNetCore.Mvc;
 namespace FileBox.Api.Controllers.V1;
 
 /// <summary>
-/// Authentication endpoints for obtaining JWY tokens
+/// Authentication endpoints for obtaining JWT tokens
 /// </summary>
 [ApiController]
 [ApiVersion("1.0")]
@@ -23,7 +23,7 @@ public class AuthController : ControllerBase
     {
         _authService = authService;
     }
-    
+
     /// <summary>
     /// Authenticate and obtain a JWT token
     /// </summary>
@@ -36,6 +36,11 @@ public class AuthController : ControllerBase
     public async Task<IActionResult> Login([FromBody] LoginRequestDto loginDto)
     {
         var result = await _authService.LoginAsync(loginDto);
+
+        if (result == null)
+        {
+            return Unauthorized();
+        }
         
         return Ok(result);
     }

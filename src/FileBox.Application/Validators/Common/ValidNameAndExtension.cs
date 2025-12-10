@@ -10,7 +10,7 @@ public static class ValidNameAndExtension
         {
             return false;
         }
-        
+
         return !name.Any(c => FileSystemConstants.InvalidNameChars.Contains(c));
     }
 
@@ -23,9 +23,9 @@ public static class ValidNameAndExtension
 
         if (extension.StartsWith('.'))
         {
-            return false;
+            extension = extension.TrimStart('.');
         }
-        
+
         return extension.All(c => char.IsLetterOrDigit(c));
     }
 }

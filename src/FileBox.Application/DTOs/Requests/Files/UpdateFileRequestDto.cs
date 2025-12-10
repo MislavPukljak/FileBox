@@ -8,7 +8,7 @@ public class UpdateFileRequestDto
     /// <summary>
     /// New name for the file (without extension)
     /// </summary>
-    public string Name { get; set; } =string.Empty;
+    public string Name { get; set; } = string.Empty;
 
     /// <summary>
     /// New file extension (without the dot)

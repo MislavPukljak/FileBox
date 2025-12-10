@@ -18,7 +18,7 @@ public class FileResponseDto
     /// <summary>
     /// File extension (without the dot)
     /// </summary>
-    public string Extension { get; set; } =  string.Empty;
+    public string Extension { get; set; } = string.Empty;
 
     /// <summary>
     /// ID of the parent folder

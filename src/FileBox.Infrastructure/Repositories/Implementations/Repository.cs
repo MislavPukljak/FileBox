@@ -8,12 +8,10 @@ namespace FileBox.Infrastructure.Repositories.Implementations;
 public class Repository<TEntity> : IRepository<TEntity>
     where TEntity : BaseEntity
 {
-    private readonly FileBoxDbContext _context;
     protected readonly DbSet<TEntity> _dbSet;
 
     public Repository(FileBoxDbContext context)
     {
-        _context = context;
         _dbSet = context.Set<TEntity>();
     }
 

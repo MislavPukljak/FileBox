@@ -114,7 +114,7 @@ namespace FileBox.Infrastructure.Migrations
                     b.HasOne("FileBox.Domain.Entities.Folder", "ParentFolder")
                         .WithMany("SubFolders")
                         .HasForeignKey("ParentFolderId")
-                        .OnDelete(DeleteBehavior.Restrict);
+                        .OnDelete(DeleteBehavior.Cascade);
 
                     b.Navigation("ParentFolder");
                 });

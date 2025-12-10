@@ -28,7 +28,7 @@ public class FileServiceTests
         // Setup repository properties on UnitOfWork
         _unitOfWorkMock.Setup(x => x.Files).Returns(_fileRepositoryMock.Object);
         _unitOfWorkMock.Setup(x => x.Folders).Returns(_folderRepositoryMock.Object);
-        
+
         _fileService = new FileService(
             _unitOfWorkMock.Object,
             loggerMock.Object);
@@ -47,11 +47,11 @@ public class FileServiceTests
             Extension = "pdf",
             FolderId = folderId,
         };
-        
+
         _folderRepositoryMock
             .Setup(x => x.ExistsAsync(folderId))
             .ReturnsAsync(true);
-        
+
         _fileRepositoryMock
             .Setup(x => x.AddAsync(It.IsAny<File>()))
             .Returns(Task.CompletedTask);
@@ -59,16 +59,16 @@ public class FileServiceTests
         _unitOfWorkMock
             .Setup(x => x.SaveChangesAsync())
             .ReturnsAsync(1);
-        
+
         // Act
         var result = await _fileService.CreateFileAsync(fileDto);
-        
+
         // Assert
         result.Should().NotBeNull();
         result.Name.Should().Be("TestDocument");
         result.Extension.Should().Be("pdf");
         result.FolderId.Should().Be(folderId);
-        
+
         _fileRepositoryMock.Verify(x => x.AddAsync(It.IsAny<File>()), Times.Once);
         _unitOfWorkMock.Verify(x => x.SaveChangesAsync(), Times.Once);
     }
@@ -84,19 +84,19 @@ public class FileServiceTests
             Extension = "pdf",
             FolderId = folderId,
         };
-        
+
         _folderRepositoryMock
             .Setup(x => x.ExistsAsync(folderId))
             .ReturnsAsync(false);
-        
+
         // Act
         Func<Task> act = async () => await _fileService.CreateFileAsync(fileDto);
-        
+
         // Assert
         await act.Should()
-            .ThrowAsync <FolderNotFoundException>()
+            .ThrowAsync<FolderNotFoundException>()
             .WithMessage($"Folder with ID {folderId} not found");
-        
+
         _fileRepositoryMock.Verify(x => x.AddAsync(It.IsAny<File>()), Times.Never);
     }
 
@@ -111,7 +111,7 @@ public class FileServiceTests
             Extension = "txt",
             FolderId = folderId,
         };
-        
+
         _folderRepositoryMock
             .Setup(x => x.ExistsAsync(folderId))
             .ReturnsAsync(true);
@@ -125,7 +125,7 @@ public class FileServiceTests
 
         // Act
         var act = async () => await _fileService.CreateFileAsync(fileDto);
-        
+
         // Assert
         await act.Should()
             .ThrowAsync<FileBoxException>()
@@ -152,10 +152,10 @@ public class FileServiceTests
         _folderRepositoryMock
             .Setup(x => x.ExistsAsync(It.IsAny<Guid>()))
             .ReturnsAsync(true);
-        
+
         // Act
-        var act =  async () => await _fileService.CreateFileAsync(fileDto);
-        
+        var act = async () => await _fileService.CreateFileAsync(fileDto);
+
         // Assert
         await act.Should()
             .ThrowAsync<DomainException>();
@@ -170,20 +170,20 @@ public class FileServiceTests
     {
         // Arrange
         var fileId = Guid.NewGuid();
-        var folderId =  Guid.NewGuid();
+        var folderId = Guid.NewGuid();
         var file = File.Create("Document", "pdf", folderId);
 
         typeof(Domain.Entities.BaseEntity)
             .GetProperty("Id")!
             .SetValue(file, fileId);
-        
+
         _fileRepositoryMock
             .Setup(x => x.GetByIdAsync(fileId))
             .ReturnsAsync(file);
-        
+
         // Act
         var result = await _fileService.GetByIdAsync(fileId);
-        
+
         // Assert
         result.Should().NotBeNull();
         result.Id.Should().Be(fileId);
@@ -200,10 +200,10 @@ public class FileServiceTests
         _fileRepositoryMock
             .Setup(x => x.GetByIdAsync(fileId))
             .ReturnsAsync((File?)null);
-        
+
         // Act
-        var act =  async () => await _fileService.GetByIdAsync(fileId);
-        
+        var act = async () => await _fileService.GetByIdAsync(fileId);
+
         // Assert
         await act.Should()
             .ThrowAsync<FileNotFoundException>()
@@ -219,44 +219,44 @@ public class FileServiceTests
     {
         // Arrange
         var fileId = Guid.NewGuid();
-        var folderId =  Guid.NewGuid();
+        var folderId = Guid.NewGuid();
 
-        var file = CreateFileWithId(fileId, "OldName","pdf", folderId);
-        
+        var file = CreateFileWithId(fileId, "OldName", "pdf", folderId);
+
         var updateDto = new UpdateFileRequestDto
         {
             Name = "NewName",
             Extension = "pdf",
             FolderId = folderId,
         };
-        
+
         _fileRepositoryMock
             .Setup(x => x.GetByIdAsync(fileId))
             .ReturnsAsync(file);
-        
+
         _folderRepositoryMock
             .Setup(x => x.ExistsAsync(folderId))
             .ReturnsAsync(true);
-        
+
         _fileRepositoryMock
             .Setup(x => x.FileExistsInFolderAsync(folderId, updateDto.Name, updateDto.Extension))
             .ReturnsAsync(false);
-        
+
         _fileRepositoryMock
             .Setup(x => x.Update(It.IsAny<File>()));
-        
+
         _unitOfWorkMock
             .Setup(x => x.SaveChangesAsync())
             .ReturnsAsync(1);
-        
+
         // Act
         var result = await _fileService.UpdateAsync(fileId, updateDto);
-        
+
         // Assert
         result.Should().NotBeNull();
         result.Name.Should().Be("NewName");
         result.Extension.Should().Be("pdf");
-        
+
         _fileRepositoryMock.Verify(x => x.Update(It.IsAny<File>()), Times.Once);
         _unitOfWorkMock.Verify(x => x.SaveChangesAsync(), Times.Once);
     }
@@ -270,25 +270,25 @@ public class FileServiceTests
     {
         // Arrange
         var fileId = Guid.NewGuid();
-        var folderId =  Guid.NewGuid();
+        var folderId = Guid.NewGuid();
 
-        var file = CreateFileWithId(fileId, "Document","pdf", folderId);
-        
+        var file = CreateFileWithId(fileId, "Document", "pdf", folderId);
+
         _fileRepositoryMock
             .Setup(x => x.GetByIdAsync(fileId))
             .ReturnsAsync(file);
-        
+
         _fileRepositoryMock
             .Setup(x => x.DeleteAsync(fileId))
             .Returns(Task.CompletedTask);
-        
+
         _unitOfWorkMock
             .Setup(x => x.SaveChangesAsync())
             .ReturnsAsync(1);
-        
+
         // Act
         await _fileService.DeleteAsync(fileId);
-        
+
         // Assert
         _fileRepositoryMock.Verify(x => x.DeleteAsync(fileId), Times.Once);
         _unitOfWorkMock.Verify(x => x.SaveChangesAsync(), Times.Once);
@@ -299,14 +299,14 @@ public class FileServiceTests
     {
         // Arrange
         var fileId = Guid.NewGuid();
-        
+
         _fileRepositoryMock
             .Setup(x => x.GetByIdAsync(fileId))
             .ReturnsAsync((File?)null);
-        
+
         // Act
         var act = async () => await _fileService.DeleteAsync(fileId);
-        
+
         // Assert
         await act.Should()
             .ThrowAsync<FileNotFoundException>();
@@ -322,7 +322,7 @@ public class FileServiceTests
         Guid folderId)
     {
         var file = File.Create(name, extension, folderId);
-        
+
         typeof(Domain.Entities.BaseEntity).GetProperty("Id")!.SetValue(file, id);
         return file;
     }

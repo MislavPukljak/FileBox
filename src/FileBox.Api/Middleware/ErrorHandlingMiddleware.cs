@@ -53,7 +53,7 @@ public class ErrorHandlingMiddleware
             FileBoxException fbEx => (fbEx.StatusCode, fbEx.Message),
             _ => (StatusCodes.Status500InternalServerError, "An unexpected error occurred")
         };
-        
+
         _logger.LogError(
             exception,
             $"Error occurred. CorrelationId: {correlationId}, StatusCode: {statusCode}, Message: {message}");
@@ -66,7 +66,7 @@ public class ErrorHandlingMiddleware
             Timestamp = DateTime.UtcNow,
             Details = _environment.IsDevelopment() ? exception.StackTrace : null
         };
-        
+
         context.Response.ContentType = "application/json";
         context.Response.StatusCode = statusCode;
 
@@ -76,7 +76,7 @@ public class ErrorHandlingMiddleware
             {
                 PropertyNamingPolicy = JsonNamingPolicy.CamelCase
             });
-        
+
         await context.Response.WriteAsync(json);
     }
 }

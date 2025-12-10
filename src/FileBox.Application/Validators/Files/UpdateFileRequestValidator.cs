@@ -15,7 +15,7 @@ public class UpdateFileRequestValidator : AbstractValidator<UpdateFileRequestDto
             .WithMessage("Name must not exceed 255 characters.")
             .Must(ValidNameAndExtension.BeValidName)
             .WithMessage("File name contains invalid characters. The following are not allowed: \\ / : * ? \" < > |");
-        
+
         RuleFor(x => x.Extension)
             .NotEmpty()
             .WithMessage("Extension is required.")

@@ -23,7 +23,7 @@ public class FolderConfiguration : IEntityTypeConfiguration<Folder>
             .HasOne(x => x.ParentFolder)
             .WithMany(x => x.SubFolders)
             .HasForeignKey(x => x.ParentFolderId)
-            .OnDelete(DeleteBehavior.Restrict);
+            .OnDelete(DeleteBehavior.Cascade);
 
         builder.HasIndex(x => x.ParentFolderId);
         builder.HasIndex(x => x.Name);

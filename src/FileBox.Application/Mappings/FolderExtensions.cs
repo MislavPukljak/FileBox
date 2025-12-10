@@ -4,7 +4,7 @@ using FileBox.Domain.Entities;
 namespace FileBox.Application.Mappings;
 
 public static class FolderExtensions
-{ 
+{
     public static FolderResponseDto ToDto(this Folder folder)
     {
         return new FolderResponseDto

@@ -46,7 +46,7 @@ public static class DependencyInjection
                 tags: ["db", "postgresql"]);
 
         services.AddSwaggerDocumentation();
-        
+
         return services;
     }
 
@@ -93,10 +93,10 @@ public static class DependencyInjection
                 Title = "FileBox API",
                 Description = "A file and folder management API build"
             });
-            
+
             var xmlFilename = $"{Assembly.GetExecutingAssembly().GetName().Name}.xml";
             options.IncludeXmlComments(Path.Combine(AppContext.BaseDirectory, xmlFilename));
-            
+
             options.AddSecurityDefinition("Bearer", new OpenApiSecurityScheme
             {
                 Name = "Authorization",
@@ -106,7 +106,7 @@ public static class DependencyInjection
                 In = ParameterLocation.Header,
                 Description = "Enter your JWT token in format: {your token}"
             });
-            
+
             options.AddSecurityRequirement(new OpenApiSecurityRequirement
             {
                 {

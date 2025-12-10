@@ -39,7 +39,7 @@ public class FilesController : ControllerBase
     public async Task<IActionResult> CreateFile([FromBody] CreateFileRequestDto fileDto)
     {
         var result = await _fileService.CreateFileAsync(fileDto);
-        
+
         return CreatedAtAction(nameof(GetFileById), new { id = result.Id }, result);
     }
 
@@ -54,7 +54,7 @@ public class FilesController : ControllerBase
     public async Task<IActionResult> GetFileById(Guid id)
     {
         var result = await _fileService.GetByIdAsync(id);
-        
+
         return Ok(result);
     }
 
@@ -71,7 +71,7 @@ public class FilesController : ControllerBase
         [FromQuery] int pageSize = 10)
     {
         var result = await _fileService.GetAllPagedAsync(pageNumber, pageSize);
-         
+
         return Ok(result);
     }
 
@@ -85,7 +85,7 @@ public class FilesController : ControllerBase
     public async Task<IActionResult> GetFilesByFolderIdAsync(Guid folderId)
     {
         var result = await _fileService.GetByFolderIdAsync(folderId);
-         
+
         return Ok(result);
     }
     /// <summary>
@@ -106,7 +106,7 @@ public class FilesController : ControllerBase
             folderId,
             pageNumber,
             pageSize);
-         
+
         return Ok(result);
     }
 
@@ -123,7 +123,7 @@ public class FilesController : ControllerBase
     public async Task<IActionResult> UpdateFileAsync(Guid id, [FromBody] UpdateFileRequestDto fileDto)
     {
         var result = await _fileService.UpdateAsync(id, fileDto);
-        
+
         return Ok(result);
     }
 
@@ -139,7 +139,7 @@ public class FilesController : ControllerBase
     public async Task<IActionResult> DeleteFileAsync(Guid id)
     {
         await _fileService.DeleteAsync(id);
-        
+
         return NoContent();
     }
 
@@ -156,7 +156,7 @@ public class FilesController : ControllerBase
         [FromQuery] Guid? folderId = null)
     {
         var result = await _fileService.SearchByExactNameAsync(name, folderId);
-        
+
         return Ok(result);
     }
 
@@ -173,7 +173,7 @@ public class FilesController : ControllerBase
         [FromQuery] Guid? folderId = null)
     {
         var result = await _fileService.GetTopStartingWithAsync(prefix, folderId);
-        
+
         return Ok(result);
     }
 
@@ -192,7 +192,7 @@ public class FilesController : ControllerBase
         [FromQuery] int pageSize = 10)
     {
         var result = await _fileService.GetByExtensionAsync(extension, pageNumber, pageSize);
-        
+
         return Ok(result);
     }
 }

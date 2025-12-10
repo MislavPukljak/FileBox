@@ -40,7 +40,7 @@ public class FileRepository : Repository<File>, IFileRepository
             TotalCount = totalCount,
             PageNumber = pageNumber,
             PageSize = pageSize,
-            TotalPages =  totalPages
+            TotalPages = totalPages
         };
     }
 

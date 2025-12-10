@@ -26,7 +26,11 @@ public class FileService : IFileService
 
     public async Task<FileResponseDto> CreateFileAsync(CreateFileRequestDto requestDto)
     {
-        _logger.LogInformation($"Creating file '{requestDto.Name}.{requestDto.Extension}' in folder {requestDto.FolderId}");
+        _logger.LogInformation(
+            "Creating file '{FileName}.{Extension}' in folder {FolderId}",
+            requestDto.Name,
+            requestDto.Extension,
+            requestDto.FolderId);
 
         var file = File.Create(
             requestDto.Name,
@@ -36,7 +40,7 @@ public class FileService : IFileService
         var folderExists = await _unitOfWork.Folders.ExistsAsync(file.FolderId);
         if (!folderExists)
         {
-            _logger.LogWarning($"Cannot create file: Folder {file.FolderId} not found");
+            _logger.LogWarning("Cannot create file: Folder {FolderId} not found", file.FolderId);
             throw new FolderNotFoundException(file.FolderId);
         }
 
@@ -47,7 +51,11 @@ public class FileService : IFileService
 
         if (fileExists)
         {
-            _logger.LogWarning($"Cannot create file: File '{file.Name}.{file.Extension}' already exists in folder {file.FolderId}");
+            _logger.LogWarning(
+                "Cannot create file: File '{FileName}.{Extension}' already exists in folder {FolderId}",
+                file.Name,
+                file.Extension,
+                file.FolderId);
             throw new FileBoxException(
                 $"File '{file.Name}.{file.Extension}' already exists in this folder",
                 409);
@@ -56,19 +64,19 @@ public class FileService : IFileService
         await _unitOfWork.Files.AddAsync(file);
         await _unitOfWork.SaveChangesAsync();
 
-        _logger.LogInformation($"Successfully created file {file.Name}.{file.Extension}");
+        _logger.LogInformation("Successfully created file '{FileName}.{Extension}'", file.Name, file.Extension);
 
         return file.ToDto();
     }
 
     public async Task<FileResponseDto> GetByIdAsync(Guid id)
     {
-        _logger.LogDebug($"Retrieving file {id}");
+        _logger.LogDebug("Retrieving file {FileId}", id);
 
         var file = await _unitOfWork.Files.GetByIdAsync(id);
         if (file == null)
         {
-            _logger.LogWarning($"File {id} not found");
+            _logger.LogWarning("File {FileId} not found", id);
             throw new FileNotFoundException(id);
         }
 
@@ -77,7 +85,7 @@ public class FileService : IFileService
 
     public async Task<PagedResult<FileResponseDto>> GetAllPagedAsync(int pageNumber, int pageSize)
     {
-        _logger.LogDebug($"Retrieving all files (page {pageNumber}, size {pageSize})");
+        _logger.LogDebug("Retrieving all files (page {PageNumber}, size {PageSize})", pageNumber, pageSize);
 
         var pagedResult = await _unitOfWork.Files.GetAllPagedAsync(pageNumber, pageSize);
 
@@ -93,13 +101,13 @@ public class FileService : IFileService
 
     public async Task<IEnumerable<FileResponseDto>> GetByFolderIdAsync(Guid folderId)
     {
-        _logger.LogDebug($"Retrieving files in folder {folderId}");
+        _logger.LogDebug("Retrieving files in folder {FolderId}", folderId);
 
         var folderExists = await _unitOfWork.Folders.ExistsAsync(folderId);
 
         if (!folderExists)
         {
-            _logger.LogWarning($"Cannot retrieve files: Folder {folderId} not found");
+            _logger.LogWarning("Cannot retrieve files: Folder {FolderId} not found", folderId);
             throw new FolderNotFoundException(folderId);
         }
 
@@ -113,12 +121,16 @@ public class FileService : IFileService
         int pageNumber,
         int pageSize)
     {
-        _logger.LogDebug($"Retrieving files in folder {folderId} (page {pageNumber}, size {pageSize})");
+        _logger.LogDebug(
+            "Retrieving files in folder {FolderId} (page {PageNumber}, size {PageSize})",
+            folderId,
+            pageNumber,
+            pageSize);
 
         var folderExists = await _unitOfWork.Folders.ExistsAsync(folderId);
         if (!folderExists)
         {
-            _logger.LogWarning($"Cannot retrieve files: Folder {folderId} not found");
+            _logger.LogWarning("Cannot retrieve files: Folder {FolderId} not found", folderId);
             throw new FolderNotFoundException(folderId);
         }
 
@@ -139,7 +151,7 @@ public class FileService : IFileService
 
     public async Task<IEnumerable<FileResponseDto>> SearchByExactNameAsync(string name, Guid? folderId = null)
     {
-        _logger.LogDebug($"Searching for files with exact name '{name}' in folder {folderId}");
+        _logger.LogDebug("Searching for files with exact name '{FileName}' in folder {FolderId}", name, folderId);
 
         if (folderId.HasValue)
         {
@@ -147,7 +159,7 @@ public class FileService : IFileService
 
             if (!folderExists)
             {
-                _logger.LogWarning($"Cannot search files: Folder {folderId} not found");
+                _logger.LogWarning("Cannot search files: Folder {FolderId} not found", folderId);
                 throw new FolderNotFoundException(folderId.Value);
             }
         }
@@ -162,14 +174,18 @@ public class FileService : IFileService
         Guid? folderId = null,
         int top = 10)
     {
-        _logger.LogDebug($"Searching for top {top} files starting with '{prefix}' in folder {folderId}");
+        _logger.LogDebug(
+            "Searching for top {Top} files starting with '{Prefix}' in folder {FolderId}",
+            top,
+            prefix,
+            folderId);
 
         if (folderId.HasValue)
         {
             var folderExists = await _unitOfWork.Folders.ExistsAsync(folderId.Value);
             if (!folderExists)
             {
-                _logger.LogWarning($"Cannot search files: Folder {folderId} not found");
+                _logger.LogWarning("Cannot search files: Folder {FolderId} not found", folderId);
                 throw new FolderNotFoundException(folderId.Value);
             }
         }
@@ -184,7 +200,11 @@ public class FileService : IFileService
         int pageNumber,
         int pageSize)
     {
-        _logger.LogDebug($"Retrieving files with extension '{extension}' (page {pageNumber}, size {pageSize}");
+        _logger.LogDebug(
+            "Retrieving files with extension '{Extension}' (page {PageNumber}, size {PageSize})",
+            extension,
+            pageNumber,
+            pageSize);
 
         var pagedResult = await _unitOfWork.Files.GetByExtensionAsync(extension, pageNumber, pageSize);
 
@@ -200,19 +220,24 @@ public class FileService : IFileService
 
     public async Task<FileResponseDto> UpdateAsync(Guid id, UpdateFileRequestDto requestDto)
     {
-        _logger.LogInformation($"Updating file {id} with new values: '{requestDto.Name}.{requestDto.Extension}', FolderId: {requestDto.FolderId}");
+        _logger.LogInformation(
+            "Updating file {FileId} with new values: '{FileName}.{Extension}', FolderId: {FolderId}",
+            id,
+            requestDto.Name,
+            requestDto.Extension,
+            requestDto.FolderId);
 
         var file = await _unitOfWork.Files.GetByIdAsync(id);
         if (file == null)
         {
-            _logger.LogWarning($"Cannot update: File {id} not found");
+            _logger.LogWarning("Cannot update: File {FileId} not found", id);
             throw new FileNotFoundException(id);
         }
 
         var folderExists = await _unitOfWork.Folders.ExistsAsync(requestDto.FolderId);
         if (!folderExists)
         {
-            _logger.LogWarning($"Cannot update file: Folder {requestDto.FolderId} not found");
+            _logger.LogWarning("Cannot update file: Folder {FolderId} not found", requestDto.FolderId);
             throw new FolderNotFoundException(requestDto.FolderId);
         }
 
@@ -232,7 +257,10 @@ public class FileService : IFileService
 
             if (isDifferentFile)
             {
-                _logger.LogWarning($"Cannot update file: File '{requestDto.Name}' already exists in Folder {requestDto.FolderId}");
+                _logger.LogWarning(
+                    "Cannot update file: File '{FileName}' already exists in Folder {FolderId}",
+                    requestDto.Name,
+                    requestDto.FolderId);
                 throw new FileBoxException(
                     $"File '{requestDto.Name}.{requestDto.Extension}' already exists in this folder",
                     409);
@@ -249,25 +277,25 @@ public class FileService : IFileService
         _unitOfWork.Files.Update(file);
         await _unitOfWork.SaveChangesAsync();
 
-        _logger.LogInformation($"Successfully updated file {id}");
+        _logger.LogInformation("Successfully updated file {FileId}", id);
 
         return file.ToDto();
     }
 
     public async Task DeleteAsync(Guid id)
     {
-        _logger.LogInformation($"Deleting  file {id}");
-        
+        _logger.LogInformation("Deleting file {FileId}", id);
+
         var file = await _unitOfWork.Files.GetByIdAsync(id);
         if (file == null)
         {
-            _logger.LogWarning($"Cannot delete: File {id} not found");
+            _logger.LogWarning("Cannot delete: File {FileId} not found", id);
             throw new FileNotFoundException(id);
         }
 
         await _unitOfWork.Files.DeleteAsync(id);
         await _unitOfWork.SaveChangesAsync();
-        
-        _logger.LogInformation($"Successfully deleted file {id}");
+
+        _logger.LogInformation("Successfully deleted file {FileId}", id);
     }
 }

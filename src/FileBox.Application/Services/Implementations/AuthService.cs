@@ -22,7 +22,7 @@ public class AuthService : IAuthService
         _configuration = configuration;
         _logger = logger;
     }
-    
+
     public async Task<LoginResponseDto?> LoginAsync(LoginRequestDto loginDto)
     {
         var adminUsername = _configuration["Admin:Username"];
@@ -30,15 +30,15 @@ public class AuthService : IAuthService
 
         if (loginDto.Username != adminUsername || loginDto.Password != adminPassword)
         {
-            _logger.LogWarning($"Failed login attempt for username: {loginDto.Username}");
+            _logger.LogWarning("Failed login attempt for username: {Username}", loginDto.Username);
             return null;
         }
 
         var token = GenerateJwtToken(loginDto.Username);
         var expiryMinutes = int.Parse(_configuration["Jwt:ExpiryInMinutes"] ?? "60");
         var expiresAt = DateTime.UtcNow.AddMinutes(expiryMinutes);
-        
-        _logger.LogInformation($"User {loginDto.Username} logged in successfully");
+
+        _logger.LogInformation("User {Username} logged in successfully", loginDto.Username);
 
         return await Task.FromResult(new LoginResponseDto
         {
@@ -57,7 +57,7 @@ public class AuthService : IAuthService
         var jwtAudience = _configuration["Jwt:Audience"] ??
                           throw new InvalidOperationException("JWT Audience not configured");
         var expiryMinutes = int.Parse(_configuration["Jwt:ExpiryInMinutes"] ?? "60");
-        
+
         var securityKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(jwtKey));
         var credentials = new SigningCredentials(securityKey, SecurityAlgorithms.HmacSha256);
 
@@ -76,7 +76,7 @@ public class AuthService : IAuthService
             claims: claims,
             expires: DateTime.UtcNow.AddMinutes(expiryMinutes),
             signingCredentials: credentials);
-        
+
         return new JwtSecurityTokenHandler().WriteToken(token);
     }
 }

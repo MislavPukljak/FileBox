@@ -39,7 +39,7 @@ public class FoldersController : ControllerBase
     public async Task<IActionResult> CreateFolderAsync([FromBody] CreateFolderRequestDto folderDto)
     {
         var result = await _folderService.CreateFolderAsync(folderDto);
-        
+
         return CreatedAtAction(nameof(GetFolderById), new { id = result.Id }, result);
     }
 
@@ -54,10 +54,10 @@ public class FoldersController : ControllerBase
     public async Task<IActionResult> GetFolderById(Guid id)
     {
         var result = await _folderService.GetByIdAsync(id);
-        
+
         return Ok(result);
     }
-    
+
     /// <summary>
     /// Gets a folder with all its files and subfolders 
     /// </summary>
@@ -69,7 +69,7 @@ public class FoldersController : ControllerBase
     public async Task<IActionResult> GetFolderWithDetailsAsync(Guid id)
     {
         var result = await _folderService.GetByIdWithDetailsAsync(id);
-        
+
         return Ok(result);
     }
 
@@ -86,7 +86,7 @@ public class FoldersController : ControllerBase
         [FromQuery] int pageSize = 10)
     {
         var result = await _folderService.GetAllPagedAsync(pageNumber, pageSize);
-        
+
         return Ok(result);
     }
 
@@ -100,7 +100,7 @@ public class FoldersController : ControllerBase
     public async Task<IActionResult> GetSubFoldersAsync(Guid parentId)
     {
         var result = await _folderService.GetSubFolderAsync(parentId);
-        
+
         return Ok(result);
     }
 
@@ -119,7 +119,7 @@ public class FoldersController : ControllerBase
         [FromBody] UpdateFolderRequestDto folderDto)
     {
         var result = await _folderService.UpdateAsync(id, folderDto);
-        
+
         return Ok(result);
     }
 
@@ -134,7 +134,7 @@ public class FoldersController : ControllerBase
     public async Task<IActionResult> DeleteFolderAsync(Guid id)
     {
         await _folderService.DeleteFolderRecursivelyAsync(id);
-        
+
         return NoContent();
     }
 
@@ -151,7 +151,7 @@ public class FoldersController : ControllerBase
         [FromQuery] Guid? parentFolderId = null)
     {
         var result = await _folderService.SearchByExactNameAsync(name, parentFolderId);
-        
+
         return Ok(result);
     }
 
@@ -168,7 +168,7 @@ public class FoldersController : ControllerBase
         [FromQuery] Guid? parentFolderId = null)
     {
         var result = await _folderService.GetTopStartingWithAsync(prefix, parentFolderId);
-        
+
         return Ok(result);
     }
 }

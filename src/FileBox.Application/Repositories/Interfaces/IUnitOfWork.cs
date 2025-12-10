@@ -1,6 +1,6 @@
 namespace FileBox.Application.Repositories.Interfaces;
 
-public interface IUnitOfWork
+public interface IUnitOfWork : IDisposable
 {
     IFileRepository Files { get; }
     IFolderRepository Folders { get; }

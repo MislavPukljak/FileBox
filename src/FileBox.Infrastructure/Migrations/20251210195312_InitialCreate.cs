@@ -29,7 +29,7 @@ namespace FileBox.Infrastructure.Migrations
                         column: x => x.parent_folder_id,
                         principalTable: "folders",
                         principalColumn: "id",
-                        onDelete: ReferentialAction.Restrict);
+                        onDelete: ReferentialAction.Cascade);
                 });
 
             migrationBuilder.CreateTable(
